@@ -127,6 +127,7 @@ GLOBAL_SESSION = Session(
 )
 
 logger.debug("Config initialized successfully")
+logger.debug("Using default user agent: %s", DEFAULT_USER_AGENT)
 
 # -----------------------------
 # Provider Stuff

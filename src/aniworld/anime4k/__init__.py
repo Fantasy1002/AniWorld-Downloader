@@ -1,3 +1,5 @@
-from .anime4k import anime4k
+from .._lazy import lazy_exports
 
-__all__ = ["anime4k"]
+_EXPORTS = {"anime4k": ("aniworld.anime4k.anime4k", "anime4k")}
+
+__all__, __getattr__, __dir__ = lazy_exports(globals(), _EXPORTS)

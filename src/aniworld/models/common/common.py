@@ -2,13 +2,13 @@ import getpass
 import hashlib
 import os
 import platform
+import queue
 import re
 import shlex
 import subprocess
 import sys
-import time
 import threading
-import queue
+import time
 from typing import Optional, Tuple
 
 import ffmpeg

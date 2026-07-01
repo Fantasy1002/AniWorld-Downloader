@@ -1,3 +1,4 @@
+import copy
 import logging
 import os
 import tempfile
@@ -25,6 +26,7 @@ class ColorFormatter(logging.Formatter):
     """Formatter for colored stdout logs."""
 
     def format(self, record):
+        record = copy.copy(record)
         level_color = COLORS.get(record.levelno, RESET)
         record.levelname = f"{level_color}{record.levelname}{RESET}"
 
@@ -35,6 +37,7 @@ class ColorFormatter(logging.Formatter):
         )
 
         record.msg = f"{MSG_COLOR}{record.getMessage()}{RESET}"
+        record.args = ()
 
         formatted = super().format(record)
 
@@ -51,6 +54,7 @@ class PlainFormatter(logging.Formatter):
     """Formatter for plain file logs (no color)."""
 
     def format(self, record):
+        record = copy.copy(record)
         cwd = os.getcwd()
         rel_path = os.path.relpath(record.pathname, cwd)
         record.func_info = f"{rel_path}:{record.lineno}:{record.funcName}"

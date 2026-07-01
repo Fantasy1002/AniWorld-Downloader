@@ -1,9 +1,9 @@
-from .episode import HiAnimeEpisode
-from .season import HiAnimeSeason
-from .series import HiAnimeSeries
+from ..._lazy import lazy_exports
 
-__all__ = [
-    "HiAnimeEpisode",
-    "HiAnimeSeason",
-    "HiAnimeSeries",
-]
+_EXPORTS = {
+    "HiAnimeSeries": ("aniworld.models.hianime_to.series", "HiAnimeSeries"),
+    "HiAnimeSeason": ("aniworld.models.hianime_to.season", "HiAnimeSeason"),
+    "HiAnimeEpisode": ("aniworld.models.hianime_to.episode", "HiAnimeEpisode"),
+}
+
+__all__, __getattr__, __dir__ = lazy_exports(globals(), _EXPORTS)

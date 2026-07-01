@@ -1,21 +1,16 @@
-from .models.aniworld_to import (
-    AniworldEpisode,
-    AniworldSeason,
-    AniworldSeries,
-)
-from .models.hanime_tv import HanimeTVEpisode
-from .models.hianime_to import HiAnimeEpisode, HiAnimeSeason, HiAnimeSeries
-from .models.s_to import SerienstreamEpisode, SerienstreamSeason, SerienstreamSeries
+from ._lazy import lazy_exports
 
-__all__ = [
-    "AniworldSeries",
-    "AniworldSeason",
-    "AniworldEpisode",
-    "HanimeTVEpisode",
-    "SerienstreamSeries",
-    "SerienstreamSeason",
-    "SerienstreamEpisode",
-    "HiAnimeSeries",
-    "HiAnimeSeason",
-    "HiAnimeEpisode",
-]
+_EXPORTS = {
+    "AniworldSeries": ("aniworld.models.aniworld_to.series", "AniworldSeries"),
+    "AniworldSeason": ("aniworld.models.aniworld_to.season", "AniworldSeason"),
+    "AniworldEpisode": ("aniworld.models.aniworld_to.episode", "AniworldEpisode"),
+    "HanimeTVEpisode": ("aniworld.models.hanime_tv.episode", "HanimeTVEpisode"),
+    "SerienstreamSeries": ("aniworld.models.s_to.series", "SerienstreamSeries"),
+    "SerienstreamSeason": ("aniworld.models.s_to.season", "SerienstreamSeason"),
+    "SerienstreamEpisode": ("aniworld.models.s_to.episode", "SerienstreamEpisode"),
+    "HiAnimeSeries": ("aniworld.models.hianime_to.series", "HiAnimeSeries"),
+    "HiAnimeSeason": ("aniworld.models.hianime_to.season", "HiAnimeSeason"),
+    "HiAnimeEpisode": ("aniworld.models.hianime_to.episode", "HiAnimeEpisode"),
+}
+
+__all__, __getattr__, __dir__ = lazy_exports(globals(), _EXPORTS)
